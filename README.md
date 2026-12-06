@@ -34,7 +34,7 @@ cmake --build build
 
 ## Results
 
-Run `python tools/benchmark.py` (needs `pip install qiskit`). It compiles every file in `examples/` and checks with Qiskit that the optimized circuit has the same final quantum state as the original.
+Run `python tools/benchmark.py` (needs `pip install -r requirements.txt`). It compiles every file in `examples/` and checks with Qiskit that the optimized circuit has the same final quantum state as the original.
 
 | Example | Gates before | Gates after | Depth before | Depth after | Same result? |
 |---|---|---|---|---|---|
