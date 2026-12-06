@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1000" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="1000" fill="#ffffff"/>
+  <text x="450" y="30" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">Basic Quantum Compiler: Data Flow</text>
+
+  <!-- Legend -->
+  <rect x="40" y="50" width="22" height="14" rx="3" fill="#e3f2fd" stroke="#1976d2" stroke-width="1.5"/>
+  <text x="70" y="62" font-size="12" fill="#333">data</text>
+  <rect x="120" y="50" width="22" height="14" rx="3" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+  <text x="150" y="62" font-size="12" fill="#333">stage you build</text>
+  <rect x="260" y="50" width="22" height="14" rx="3" fill="#f5f5f5" stroke="#888" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="290" y="62" font-size="12" fill="#333">stretch goal</text>
+
+  <!-- 1. Source -->
+  <rect x="180" y="90" width="300" height="60" rx="10" fill="#e3f2fd" stroke="#1976d2" stroke-width="2"/>
+  <text x="330" y="115" text-anchor="middle" font-size="16" font-weight="bold" fill="#0d47a1">OpenQASM source text</text>
+  <text x="330" y="136" text-anchor="middle" font-size="12" fill="#333">examples/bell.qasm</text>
+  <text x="520" y="125" font-size="12" fill="#555" font-family="monospace">h q[0]; cx q[0],q[1];</text>
+
+  <line x1="330" y1="150" x2="330" y2="190" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 2. Lexer -->
+  <rect x="180" y="190" width="300" height="60" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="330" y="215" text-anchor="middle" font-size="16" font-weight="bold" fill="#bf360c">Lexer</text>
+  <text x="330" y="236" text-anchor="middle" font-size="12" fill="#333">lexer.h: characters into tokens</text>
+  <text x="520" y="225" font-size="12" fill="#555">splits text into words, numbers, symbols</text>
+
+  <line x1="330" y1="250" x2="330" y2="290" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 3. Tokens -->
+  <rect x="180" y="290" width="300" height="60" rx="10" fill="#e3f2fd" stroke="#1976d2" stroke-width="2"/>
+  <text x="330" y="315" text-anchor="middle" font-size="16" font-weight="bold" fill="#0d47a1">Tokens</text>
+  <text x="330" y="336" text-anchor="middle" font-size="12" fill="#333">token.h: a list of Token</text>
+  <text x="520" y="325" font-size="12" fill="#555" font-family="monospace">[H] [q] [ [ ] [0] [ ] ] [;] ...</text>
+
+  <line x1="330" y1="350" x2="330" y2="390" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 4. Parser -->
+  <rect x="180" y="390" width="300" height="60" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="330" y="415" text-anchor="middle" font-size="16" font-weight="bold" fill="#bf360c">Parser</text>
+  <text x="330" y="436" text-anchor="middle" font-size="12" fill="#333">parser.h: tokens into gates, checks errors</text>
+  <text x="520" y="425" font-size="12" fill="#555">reports errors like "unknown gate foo"</text>
+
+  <line x1="330" y1="450" x2="330" y2="490" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 5. Circuit IR -->
+  <rect x="180" y="490" width="300" height="60" rx="10" fill="#e3f2fd" stroke="#1976d2" stroke-width="2"/>
+  <text x="330" y="515" text-anchor="middle" font-size="16" font-weight="bold" fill="#0d47a1">Circuit (IR)</text>
+  <text x="330" y="536" text-anchor="middle" font-size="12" fill="#333">circuit.h: qubit count + vector of Gate</text>
+  <text x="520" y="525" font-size="12" fill="#555">the heart of the compiler:</text>
+  <text x="520" y="541" font-size="12" fill="#555">every later stage reads and rewrites this</text>
+
+  <line x1="330" y1="550" x2="330" y2="580" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 6. Passes group -->
+  <rect x="130" y="580" width="400" height="230" rx="14" fill="#fffdf7" stroke="#ef6c00" stroke-width="2"/>
+  <text x="145" y="600" font-size="13" font-weight="bold" fill="#bf360c">Passes: Circuit in, Circuit out (pass.h)</text>
+
+  <rect x="180" y="615" width="300" height="48" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="330" y="636" text-anchor="middle" font-size="15" font-weight="bold" fill="#bf360c">Optimizer</text>
+  <text x="330" y="653" text-anchor="middle" font-size="12" fill="#333">cancel H H, merge RZ RZ</text>
+  <line x1="330" y1="663" x2="330" y2="687" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="180" y="687" width="300" height="48" rx="10" fill="#f5f5f5" stroke="#888" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="330" y="708" text-anchor="middle" font-size="15" font-weight="bold" fill="#555">Decomposer</text>
+  <text x="330" y="725" text-anchor="middle" font-size="12" fill="#555">rewrite big gates as basic ones</text>
+  <line x1="330" y1="735" x2="330" y2="749" stroke="#444" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <rect x="180" y="749" width="300" height="48" rx="10" fill="#f5f5f5" stroke="#888" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="330" y="770" text-anchor="middle" font-size="15" font-weight="bold" fill="#555">Router</text>
+  <text x="330" y="787" text-anchor="middle" font-size="12" fill="#555">fit gates to a coupling map (add swaps)</text>
+
+  <text x="560" y="640" font-size="12" fill="#555">Each pass is one small function.</text>
+  <text x="560" y="657" font-size="12" fill="#555">You can add or remove passes</text>
+  <text x="560" y="674" font-size="12" fill="#555">without touching the rest.</text>
+  <text x="560" y="710" font-size="12" fill="#555" font-family="monospace">h q[0]; h q[0];</text>
+  <text x="560" y="727" font-size="12" fill="#555" font-family="monospace">   becomes (nothing)</text>
+
+  <line x1="330" y1="810" x2="330" y2="850" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 7. Emitter -->
+  <rect x="180" y="850" width="300" height="50" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="330" y="873" text-anchor="middle" font-size="16" font-weight="bold" fill="#bf360c">QASM Emitter</text>
+  <text x="330" y="890" text-anchor="middle" font-size="12" fill="#333">qasm_emitter.h: circuit back to text</text>
+
+  <line x1="330" y1="900" x2="330" y2="930" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 8. Output -->
+  <rect x="180" y="930" width="300" height="50" rx="10" fill="#e3f2fd" stroke="#1976d2" stroke-width="2"/>
+  <text x="330" y="953" text-anchor="middle" font-size="16" font-weight="bold" fill="#0d47a1">Optimized QASM</text>
+  <text x="330" y="970" text-anchor="middle" font-size="12" fill="#333">test it: run original vs optimized in Qiskit</text>
+  <text x="520" y="960" font-size="12" fill="#555">compare gate counts for your benchmark</text>
+</svg>
